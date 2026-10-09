@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<!-- SourceStamp のツールバーのアイコンの元。紫の三段の丸い日付印(上段に行頭の「-」、中段に括弧、下段に日付)。node tools/svg_to_png.mjs で icons/16・32・48・128.png にする -->
+<circle cx="64" cy="64" r="61" fill="#5b3aa8"/>
+<circle cx="64" cy="64" r="50" fill="none" stroke="#f4f0ff" stroke-width="7"/>
+<path d="M18 48h92M18 80h92" stroke="#f4f0ff" stroke-width="6"/>
+<path d="M54 35h20" stroke="#f4f0ff" stroke-width="7" stroke-linecap="round"/>
+<path d="M50 55h-9v18h9M78 55h9v18h-9" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M44 93h8M60 93h8M76 93h8" stroke="#f4f0ff" stroke-width="6" stroke-linecap="round"/>
+</svg>

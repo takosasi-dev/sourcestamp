@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- 検査用(仕様書 §8.3 B2〜B4・AC-13・AC-18): 入力欄の中の文字を選んで引用つきの操作をし、読まれないこと(INV-6)を見る。 -->
+<!-- 拡張には読み込ませない。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>入力欄の試し</title>
+</head>
+<body>
+<p><label>input: <input id="in" value="secret-123" size="30"></label></p>
+<p><label>textarea:<br><textarea id="ta" rows="3" cols="40">textarea-secret-456</textarea></label></p>
+<p>contenteditable:</p>
+<div id="ce" contenteditable="true" style="border: 1px solid #888; padding: 4px;">editable-secret-789</div>
+</body>
+</html>

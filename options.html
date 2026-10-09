@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- SourceStamp の設定ページ(仕様書 §9.4・FR-16)。設定の編集・不正な値の表示・見本 3 件(V-1・V-2・V-8)の出力。 -->
+<!-- 処理は options.js。文字は textContent と value だけで入れる(INV-7)。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SourceStamp の設定</title>
+<style>
+	:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --warn: #b3261e; --ok: #2e7d32; --code: #f6f8fa; }
+	@media (prefers-color-scheme: dark) {
+		:root { --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --warn: #ff8a80; --ok: #81c784; --code: #151b23; }
+	}
+	body { margin: 0; font: 15px/1.6 system-ui, "Segoe UI", "Yu Gothic UI", sans-serif; color: var(--fg); }
+	main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+	h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+	h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+	.field { margin: 1rem 0; }
+	.field > label { display: block; font-weight: 600; }
+	.hint { color: var(--muted); font-size: 0.9em; margin: 0.2rem 0 0; }
+	textarea, input[type="number"] { font: 14px/1.5 ui-monospace, Consolas, monospace; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: inherit; }
+	textarea { width: 100%; box-sizing: border-box; }
+	input[type="number"] { width: 8rem; }
+	.warn { color: var(--warn); }
+	#status.ok { color: var(--ok); }
+	button { font: inherit; padding: 0.35rem 1.2rem; }
+	ul.samples { list-style: none; padding: 0; margin: 0; }
+	ul.samples li { margin: 0.4rem 0; }
+	ul.samples code { display: block; padding: 0.4rem 0.6rem; background: var(--code); border-radius: 4px; white-space: pre-wrap; word-break: break-all; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+	ul.samples .label { color: var(--muted); font-size: 0.85em; }
+</style>
+</head>
+<body>
+<main>
+	<h1>SourceStamp の設定</h1>
+	<ul id="warnings" class="warn" hidden></ul>
+	<form id="form" novalidate>
+		<div class="field">
+			<label><input type="checkbox" id="bullet"> 行頭に「- 」を付ける</label>
+		</div>
+		<div class="field">
+			<label><input type="checkbox" id="includeDate"> 確認日を付ける</label>
+			<p class="hint">付けると行の終わりが「（YYYY-MM-DD 確認）」になる。日付は PC の今日の日付。</p>
+		</div>
+		<div class="field">
+			<label for="stripParams">URL から消す引数</label>
+			<textarea id="stripParams" rows="4" spellcheck="false"></textarea>
+			<p class="hint">1 行に 1 つ。英数字と _ . - だけ。末尾に * を 1 つ付けると前方一致(例: utm_*)。大文字小文字は区別しない。</p>
+			<p id="invalid" class="warn" hidden></p>
+		</div>
+		<div class="field">
+			<label for="quoteMaxChars">引用の上限の文字数</label>
+			<input type="number" id="quoteMaxChars" min="0" step="1">
+			<p class="hint">0 は上限なし。超えたら切って「…(以下略)」を付ける。</p>
+			<p id="quoteError" class="warn" hidden>0 以上の整数を入れてください。</p>
+		</div>
+		<button type="submit" id="save">保存</button>
+		<span id="status" role="status"></span>
+	</form>
+	<h2>見本(今の欄の値で作った出典行)</h2>
+	<ul id="samples" class="samples"></ul>
+	<p class="hint">ショートカットは chrome://extensions/shortcuts で変えられる。</p>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>
