@@ -1,6 +1,6 @@
-<img src="icons/128.png" width="96" alt="SourceStamp のアイコン">
-
 # SourceStamp
+
+![SourceStamp の見出しの絵: ゴム印と、印を押した紙の短冊](docs/hero.png)
 
 今開いているページの出典を、Markdown の 1 行でクリップボードに入れる Chrome 拡張です。
 
